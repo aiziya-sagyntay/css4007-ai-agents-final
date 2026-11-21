@@ -1,7 +1,16 @@
 
 import os
+import json
 import argparse
+
 from openai import OpenAI, OpenAIError
+
+from catalog import (
+    search_programs,
+    get_program_details,
+    find_scholarships
+)
+
 
 MODEL = os.getenv("OPENAI_MODEL", "gpt-6-luna")
 
@@ -24,7 +33,7 @@ Never present unverified details as confirmed facts.
 
 
 def ask_gradpath(query: str) -> str:
-    """Send a user query to the LLM and return its response."""
+    """Send a question to the OpenAI language model."""
 
     query = query.strip()
 
@@ -55,27 +64,110 @@ def ask_gradpath(query: str) -> str:
     return answer
 
 
+def print_json(data):
+    """Display structured information."""
+
+    print(json.dumps(
+        data,
+        indent=2,
+        ensure_ascii=False
+    ))
+
+
 def main():
     parser = argparse.ArgumentParser(
         description="GradPath AI Research Assistant"
     )
 
-    parser.add_argument(
+    mode = parser.add_mutually_exclusive_group(required=True)
+
+    mode.add_argument(
         "--question",
         type=str,
-        required=True,
-        help="Question about master's studies"
+        help="Ask a question using the LLM"
     )
+
+    mode.add_argument(
+        "--search",
+        action="store_true",
+        help="Search university programs"
+    )
+
+    mode.add_argument(
+        "--program-id",
+        type=str,
+        help="Get details of a program"
+    )
+
+    mode.add_argument(
+        "--scholarships-for",
+        type=str,
+        help="Get scholarship data for a program"
+    )
+
+    parser.add_argument("--country", type=str)
+    parser.add_argument("--field", type=str)
+    parser.add_argument("--language", type=str)
 
     args = parser.parse_args()
 
-    try:
-        answer = ask_gradpath(args.question)
-        print("\nGRADPATH RESPONSE:\n")
-        print(answer)
+    if not args.search and any(
+        x is not None for x in
+        (args.country, args.field, args.language)
+    ):
+        parser.error(
+            "Country, field and language filters "
+            "require --search."
+        )
 
-    except (ValueError, RuntimeError, OpenAIError) as error:
-        print(f"Error: {type(error).__name__}: {error}")
+    try:
+        if args.question is not None:
+
+            answer = ask_gradpath(args.question)
+
+            print("\nGRADPATH LLM RESPONSE:\n")
+            print(answer)
+
+        elif args.search:
+
+            results = search_programs(
+                country=args.country,
+                field=args.field,
+                language=args.language
+            )
+
+            print(f"\nFOUND {len(results)} PROGRAM(S):\n")
+            print_json(results)
+
+        elif args.program_id:
+
+            program = get_program_details(
+                args.program_id
+            )
+
+            if program is None:
+                print("Program not found.")
+            else:
+                print_json(program)
+
+        elif args.scholarships_for:
+
+            result = find_scholarships(
+                args.scholarships_for
+            )
+
+            print_json(result)
+
+    except (
+        ValueError,
+        RuntimeError,
+        OSError,
+        OpenAIError
+    ) as error:
+
+        print(
+            f"Error: {type(error).__name__}: {error}"
+        )
         raise SystemExit(1)
 
 
