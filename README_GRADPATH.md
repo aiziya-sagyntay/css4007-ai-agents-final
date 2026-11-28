@@ -129,3 +129,70 @@ through the command-line interface.
 
 Automatic LLM tool calling and autonomous planning
 are planned for the next development stages.
+
+## Week 13 - LLM Tool Calling
+
+GradPath now supports automatic tool selection using
+the OpenAI Responses API.
+
+### Available Agent Tools
+
+1. search_programs - Search the local university catalog.
+2. get_program_details - Retrieve information by program ID.
+3. find_scholarships - Retrieve recorded scholarship information.
+4. compare_programs - Compare two university programs.
+
+### How the Agent Works
+
+1. The user submits a research question.
+2. The LLM selects an appropriate tool.
+3. GradPath validates the tool name and arguments.
+4. The selected Python function is executed.
+5. The tool result is returned to the LLM.
+6. The LLM may call additional tools or produce an answer.
+
+### Run the AI Agent
+
+```bash
+python src/gradpath.py --agent "Find English-taught Data Science master's programs in Italy."
+```
+
+### Multi-Step Example
+
+```bash
+python src/gradpath.py --agent "Find Data Science programs in Italy and compare Turin with Milano-Bicocca."
+```
+
+### Safety and Execution Limits
+
+- Only four predefined read-only tools are allowed.
+- Invalid tool names and arguments are rejected.
+- Default maximum: 5 agent rounds.
+- Default maximum: 8 tool calls.
+- Execution stops after 2 tool failures.
+- Tool results are treated as data, not instructions.
+- The API key is loaded from the environment.
+
+### Week 13 Test Results
+
+- 30 Python unit tests passed.
+- 12 new agent tests were added.
+- A live tool-calling request completed successfully.
+- A live multi-step request completed in 5 rounds
+  using 4 tool calls.
+
+### Current Limitations
+
+The agent uses a local catalog of 15 programs.
+It cannot verify university information online.
+
+Deadlines, tuition fees, scholarships, and admission
+requirements remain unknown in the catalog.
+
+The current agent supports bounded multi-step
+tool calling. More advanced planning, persistent
+state, and replanning are planned for Week 14.
+
+The current tests do not establish full protection
+against prompt injection or all malicious tool data.
+Additional guardrail evaluation is planned.

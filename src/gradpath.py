@@ -1,4 +1,6 @@
 
+"""GradPath - Master's and Scholarship Research Assistant."""
+
 import os
 import json
 import argparse
@@ -10,6 +12,8 @@ from catalog import (
     get_program_details,
     find_scholarships
 )
+
+from agent import run_agent
 
 
 MODEL = os.getenv("OPENAI_MODEL", "gpt-6-luna")
@@ -65,7 +69,7 @@ def ask_gradpath(query: str) -> str:
 
 
 def print_json(data):
-    """Display structured information."""
+    """Display structured JSON information."""
 
     print(json.dumps(
         data,
@@ -85,6 +89,12 @@ def main():
         "--question",
         type=str,
         help="Ask a question using the LLM"
+    )
+
+    mode.add_argument(
+        "--agent",
+        type=str,
+        help="Run the AI agent with automatic tool calling"
     )
 
     mode.add_argument(
@@ -121,7 +131,24 @@ def main():
         )
 
     try:
-        if args.question is not None:
+        if args.agent is not None:
+
+            result = run_agent(args.agent)
+
+            print("\nGRADPATH AI AGENT\n")
+            print("Status:", result["status"])
+            print("Rounds:", result["rounds"])
+
+            print("\nTools used:")
+            for tool in result["tool_calls"]:
+                print(
+                    f"- {tool['name']}: {tool['status']}"
+                )
+
+            print("\nFINAL ANSWER:\n")
+            print(result["answer"])
+
+        elif args.question is not None:
 
             answer = ask_gradpath(args.question)
 
@@ -139,7 +166,7 @@ def main():
             print(f"\nFOUND {len(results)} PROGRAM(S):\n")
             print_json(results)
 
-        elif args.program_id:
+        elif args.program_id is not None:
 
             program = get_program_details(
                 args.program_id
@@ -150,7 +177,7 @@ def main():
             else:
                 print_json(program)
 
-        elif args.scholarships_for:
+        elif args.scholarships_for is not None:
 
             result = find_scholarships(
                 args.scholarships_for
