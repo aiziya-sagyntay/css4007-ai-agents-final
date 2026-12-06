@@ -38,7 +38,8 @@ def run_agent(
     query,
     client=None,
     max_rounds=5,
-    max_tool_calls=8
+    max_tool_calls=8,
+    on_tool=None
 ):
     """Run the LLM tool-calling loop."""
 
@@ -105,6 +106,7 @@ def run_agent(
             }
 
         for call in calls:
+            arguments = {}
 
             if len(tool_history) >= max_tool_calls:
                 raise RuntimeError(
@@ -144,6 +146,10 @@ def run_agent(
                 "name": call.name,
                 "status": tool_output["status"]
             })
+
+            # Notify the workflow about the tool result.
+            if on_tool is not None:
+                on_tool(call.name, arguments, tool_output)
 
             # Send the real tool result to the LLM.
             conversation.append({
