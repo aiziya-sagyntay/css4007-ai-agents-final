@@ -251,3 +251,20 @@ and cannot independently verify current university data.
 
 The selected research paper is documented in
 `reports/paper-selection.md`.
+
+
+### Run Autonomous Workflow from CLI
+
+```bash
+python src/gradpath.py --workflow "Find Data Science programs in Italy and compare two universities."
+```
+
+The `--workflow` option executes the Week 14 autonomous
+workflow and displays its status, plan, tool calls,
+stopping reason, and final answer.
+
+The `--agent` option remains available for the
+Week 13 tool-calling agent.
+
+A live OpenAI API test completed successfully:
+3 rounds, 2 tool calls, and status `completed`.

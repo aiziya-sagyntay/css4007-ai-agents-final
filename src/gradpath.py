@@ -14,6 +14,7 @@ from catalog import (
 )
 
 from agent import run_agent
+from workflow import run_workflow
 
 
 MODEL = os.getenv("OPENAI_MODEL", "gpt-6-luna")
@@ -98,6 +99,12 @@ def main():
     )
 
     mode.add_argument(
+        "--workflow",
+        type=str,
+        help="Run the Week 14 autonomous workflow"
+    )
+
+    mode.add_argument(
         "--search",
         action="store_true",
         help="Search university programs"
@@ -131,7 +138,26 @@ def main():
         )
 
     try:
-        if args.agent is not None:
+        if args.workflow is not None:
+            result = run_workflow(args.workflow)
+
+            print("\nGRADPATH AUTONOMOUS WORKFLOW\n")
+            print("Status:", result["status"])
+            print("Rounds:", result["rounds"])
+            print("Tool calls:", len(result["tool_calls"]))
+            print("Stop reason:", result["state"]["stop_reason"])
+
+            print("\nFINAL PLAN:")
+            for step in result["state"]["plan"]:
+                print(f"- [{step['status']}] {step['description']}")
+
+            print("\nFINAL ANSWER:\n")
+            print(result["answer"])
+
+            if result["status"] == "failed":
+                raise SystemExit(1)
+
+        elif args.agent is not None:
 
             result = run_agent(args.agent)
 
