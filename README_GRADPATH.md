@@ -268,3 +268,83 @@ Week 13 tool-calling agent.
 
 A live OpenAI API test completed successfully:
 3 rounds, 2 tool calls, and status `completed`.
+
+## Week 15 - Reliability and Guardrails
+
+GradPath now includes additional safety checks, output
+verification, failure recovery, and execution tracing.
+
+### New Components
+
+- `src/guardrails.py`: Filters selected prompt injection
+  patterns in tool results before sending them to the LLM.
+- `src/verification.py`: Checks selected high-risk claims
+  against available local tool evidence.
+- `src/recovery.py`: Retries selected transient API failures
+  within a strict limit.
+- `src/tracing.py`: Generates privacy-conscious JSON
+  execution reports.
+
+### Tool Permissions
+
+GradPath allows only four read-only tools:
+
+1. search_programs
+2. get_program_details
+3. find_scholarships
+4. compare_programs
+
+Unauthorized tools, incorrect argument types, unexpected
+arguments, and control characters are rejected.
+
+### Output Verification
+
+The workflow checks for selected unsupported claims
+about scholarships, tuition, admission deadlines,
+program counts, and live website verification.
+
+If a high-risk claim is flagged, the generated answer
+is withheld and the workflow receives a partial status.
+
+These checks are rule-based. Passing verification does
+not prove that every statement is factually correct.
+
+### Failure Recovery
+
+Selected temporary API failures receive one additional
+attempt. Permanent errors are not retried.
+
+The agent retains execution limits and records retry
+events in its state.
+
+### Execution Tracing
+
+The tracing module produces JSON summaries containing
+step statuses, tool names, error counts, retries, and
+stopping reasons.
+
+Raw user requests, API keys, and full tool responses
+are excluded from exported trace reports.
+
+### Week 15 Tests
+
+- 68 Python unit tests passed.
+- 10 instructor Node.js tests passed.
+- A live OpenAI API workflow was tested.
+- Live workflow: 7 rounds and 6 tool calls.
+- Final workflow status: partial.
+- Output verification: passed, no issues flagged.
+- Two missing scholarship results were recorded.
+
+### Limitations
+
+Prompt injection filtering covers selected known patterns,
+not all possible attacks.
+
+Output verification uses heuristics and local evidence.
+It is not a complete factual verification system.
+
+The university catalog still contains unverified and
+missing admission information.
+
+The autonomous planner remains rule-based.

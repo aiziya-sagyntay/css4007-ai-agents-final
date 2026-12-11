@@ -6,6 +6,8 @@ import json
 
 from openai import OpenAI
 from tools import TOOL_SCHEMAS, execute_tool
+from guardrails import sanitize_tool_output
+from recovery import request_with_retry
 
 
 MODEL = os.getenv("OPENAI_MODEL", "gpt-6-luna")
@@ -39,7 +41,8 @@ def run_agent(
     client=None,
     max_rounds=5,
     max_tool_calls=8,
-    on_tool=None
+    on_tool=None,
+    on_retry=None
 ):
     """Run the LLM tool-calling loop."""
 
@@ -70,15 +73,19 @@ def run_agent(
 
     for round_number in range(1, max_rounds + 1):
 
-        response = client.responses.create(
-            model=os.getenv("OPENAI_MODEL", MODEL),
-            instructions=AGENT_INSTRUCTIONS,
-            input=conversation,
-            tools=TOOL_SCHEMAS,
-            tool_choice="auto",
-            parallel_tool_calls=False,
-            max_output_tokens=1200,
-            store=False
+        response = request_with_retry(
+            lambda: client.responses.create(
+                model=os.getenv("OPENAI_MODEL", MODEL),
+                instructions=AGENT_INSTRUCTIONS,
+                input=conversation,
+                tools=TOOL_SCHEMAS,
+                tool_choice="auto",
+                parallel_tool_calls=False,
+                max_output_tokens=1200,
+                store=False
+            ),
+            max_retries=1,
+            on_retry=on_retry
         )
 
         # Preserve the model's output for continuation.
@@ -156,7 +163,7 @@ def run_agent(
                 "type": "function_call_output",
                 "call_id": call.call_id,
                 "output": json.dumps(
-                    tool_output,
+                    sanitize_tool_output(tool_output),
                     ensure_ascii=False
                 )
             })

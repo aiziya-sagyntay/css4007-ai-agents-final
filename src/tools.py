@@ -131,7 +131,7 @@ def compare_programs(first_id, second_id):
 def execute_tool(name, arguments):
     """Validate permissions and execute an allowed tool."""
 
-    if name not in ALLOWED_TOOLS:
+    if not isinstance(name, str) or name not in ALLOWED_TOOLS:
         raise PermissionError(f"Tool not allowed: {name}")
 
     if not isinstance(arguments, dict):
@@ -153,6 +153,12 @@ def execute_tool(name, arguments):
 
         if len(value) > 120:
             raise ValueError(f"Argument too long: {key}")
+
+        if any(
+            ord(char) < 32 or ord(char) == 127
+            for char in value
+        ):
+            raise ValueError(f"Control characters in {key}")
 
     if name == "search_programs":
         results = catalog_search(**arguments)
