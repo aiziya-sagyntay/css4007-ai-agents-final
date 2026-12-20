@@ -108,7 +108,13 @@ def compare_programs(first_id, second_id):
         "teaching_languages",
         "deadline",
         "tuition_eur",
+        "tuition_unit",
+        "tuition_details",
+        "application_fee_notes",
+        "scholarships",
         "admission_requirements",
+        "source_info",
+        "data_caveat",
         "official_url",
         "source_checked_on"
     ]

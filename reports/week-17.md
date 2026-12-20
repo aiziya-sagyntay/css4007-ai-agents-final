@@ -29,3 +29,29 @@ The final delivery must separate verified results from planned work and preserve
 ## Next Week
 
 This is the final shortened reporting window. After submission, no further development milestones are scheduled by the project specification.
+
+
+### Catalog enrichment from student planning spreadsheets
+
+Eleven exact program matches were enriched with historical or estimated
+financial and admission details from the student's CSV planning sheets.
+The tool outputs now expose source row, cycle, and unverified status.
+Four unmatched programs remain unknown rather than inheriting incorrect
+information from similarly named degree courses. Tests cover provenance,
+expired dates, and scholarships. No official live verification was performed.
+
+
+### Final preparation: enriched catalog API test
+
+On 20 December 2026, before the Week 17 submission
+window, GradPath was tested with the real OpenAI API.
+
+The final live test completed in 8 rounds, returned
+a substantive comparison of Turin and Milano-Bicocca,
+and passed output verification with zero flagged issues.
+
+The catalog includes provenance and academic-cycle
+warnings for unverified admissions information.
+
+The final GitHub push and submission must be
+recorded separately when completed.

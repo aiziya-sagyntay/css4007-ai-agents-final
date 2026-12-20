@@ -68,7 +68,7 @@ class TestWorkflow(unittest.TestCase):
             response(call("search_programs", SEARCH, "c1")),
             response(call(
                 "find_scholarships",
-                {"program_id": "IT-02"}, "c2"
+                {"program_id": "DE-02"}, "c2"
             )),
             response(answer=(
                 "Scholarship information is unknown. "

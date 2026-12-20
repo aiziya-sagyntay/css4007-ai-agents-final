@@ -2,9 +2,14 @@
 
 ## Fork URL and Final Commit Hash
 
-**Fork:** https://github.com/aiziya-sagyntay/css4007-ai-agents-final
+**GitHub:** https://github.com/aiziya-sagyntay/css4007-ai-agents-final
 
-**Final commit hash:** To be copied from `git rev-parse HEAD` after the last push; include the exact hash with the fork link in the course submission. The project files in this package were prepared from the Week 15 archive and have **not** been pushed to GitHub by this assistant. The last previously confirmed commit was `18daffc` (Week 15). A final hash embedded before a commit would immediately become stale after saving that commit.
+**Last confirmed published commit:** `2c6ddde` (Week 16).
+
+**Final submission commit:** To be recorded after
+the final Week 17 push. The exact hash will be
+provided with the GitHub repository URL.
+
 
 ## Demonstrated Level and Functionality
 
@@ -40,9 +45,54 @@ The four exposed tools are `search_programs`, `get_program_details`, `find_schol
 
 ## Evaluation Results and Limitations
 
-The evaluation after Week 16 changes reported **80 passing Python unit tests**, **10 passing instructor JavaScript tests**, and **two passing deterministic offline scenarios**. In this package's offline Python environment, an import-only stub for the missing OpenAI SDK was used; all LLM replies were mocked by the tests. The prior Week 15 real API run was reported from Google Colab as `partial`, 7 rounds, 6 tools, with missing scholarship data and verification passed; the live model result is not directly reproducible from the provided ZIP. See [`evaluation-results.md`](evaluation-results.md).
+The enriched GradPath implementation was evaluated
+using automated tests and the real OpenAI API.
 
-**Limits:** offline 15-record catalog, no live university verification, many unknown fees/deadlines/scholarship fields; regex-based guardrails and output checks have blind spots and can overflag some benign phrasing. This is an evaluation prototype, not an authoritative admissions adviser.
+**Automated tests:**
+- 124 Python unit tests passed in local preparation.
+- 10 instructor Node.js tests passed.
+- Output verification regression tests cover dates,
+  tuition, scholarships, and misleading claims.
+
+**Real API evaluation on 20 December 2026:**
+- The agent completed 8 rounds.
+- It compared Turin and Milano-Bicocca.
+- It reported recorded tuition, application deadlines,
+  document deadlines, and scholarship information.
+- Output verification passed with zero flagged issues.
+- The final response was returned successfully.
+- The workflow status was `partial` because an
+  initial unsuccessful search remained in the plan.
+
+**Data provenance:** Admissions and scholarship
+information came from student planning spreadsheets.
+These records have not been independently verified
+using live official university websites.
+
+**Limitations:** GradPath uses a fixed local catalog.
+Its planner and output verification are rule-based.
+A passing verification does not guarantee that
+every statement is factually correct.
+
+See `reports/evaluation-results.md` and
+`evidence/live-catalog-test-2026-12-20.md`.
+
+
+## Catalog Data Enrichment and Provenance
+
+Eleven of the original 15 records now include student-spreadsheet research
+notes on application periods, admission conditions, tuition, and scholarship
+names. Each enriched record identifies its spreadsheet source, row, and
+cycle caveat. The spreadsheet notes have not been independently checked on
+official university pages: `source_checked_on` remains `null`.
+
+The 2026 Turin deadline is explicitly marked expired; some Pisa and Naples
+2027 dates are forecasts, not confirmed admissions deadlines; 2026/27 fees
+and scholarship amounts are not necessarily valid for 2027/28.
+
+Four catalog records have no exact university-and-program match and remain
+unknown. Private planning notes and the full source spreadsheets were not
+added to the GitHub repository. See `data/README-sources.md` for details.
 
 ## Tool Selection Evidence (C/A)
 

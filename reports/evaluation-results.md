@@ -45,3 +45,22 @@
 ## Limitations
 
 The program uses a fixed local catalog, not live web retrieval; catalog URLs and program fields have not been independently checked. Rule-based checks cannot catch every paraphrase, non-English claim, incorrect university name, or program-specific mismatch. The finite planner makes coarse-grained plans rather than dynamically deciding every subtask. For higher trustworthiness, a future version would use source-level provenance, richer semantic grounding, per-program cross-checks, and tested backoff for production API rate limits.
+
+
+## Catalog Enrichment and Final Live Evaluation
+
+The catalog was enriched using student planning
+spreadsheets, with source and academic-cycle metadata.
+
+After additional regression fixes, the Python test
+suite contained 124 tests in local preparation.
+
+On 20 December 2026, a real API test completed
+in 8 rounds. The returned answer distinguished
+tuition, scholarship amounts, application deadlines,
+and document deadlines.
+
+Output verification passed without flagged issues.
+The workflow remained partial due to a prior
+unsuccessful search. Official website verification
+was not performed.

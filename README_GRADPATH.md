@@ -384,3 +384,27 @@ python scripts/generate_demo_evidence.py
 ```
 
 **Final project deadline:** 22 December 2026, 23:59 (UTC+05:00). Submit the GitHub fork URL and the actual final commit hash. The Week 17 report is a draft prepared in advance and must be updated to describe genuine Week 17 activity, not retroactively claimed as completed.
+
+
+## Week 17 - Student Spreadsheet Data Enrichment
+
+Eleven of the 15 existing catalog records have **exact university-and-program matches**
+in two user-provided planning CSV spreadsheets. These records now include recorded
+deadlines, tuition descriptions, language requirements, admission notes, and
+named scholarships. Existing program IDs and tool permission controls are unchanged.
+
+**Warning:** the spreadsheet data have NOT been checked against live official
+university pages. `source_checked_on` remains `null`, and each enriched record
+includes `source_info`, `data_caveat`, and the relevant cycle. Old deadlines
+(e.g. Turin January 2026), forecast deadlines (Pisa/Naples 2027), and 2026/27
+fee or scholarship terms must not be presented as current confirmed 2027/28 facts.
+Tuition amounts are numeric only when the source explicitly gives an annual
+figure; variable and semester-only charges remain textual notes.
+
+The 4 records without an exact corresponding program are unchanged:
+FAU Data Science (DE-02), Hamburg Mathematics (DE-03), Hamburg Business
+Mathematics (DE-04), and Paris-Saclay M2 Data Science (FR-01). Similar
+programs in the spreadsheets were intentionally not substituted.
+
+The complete private planning spreadsheets are **not** committed; only
+program-related excerpts and source row identifiers are included.

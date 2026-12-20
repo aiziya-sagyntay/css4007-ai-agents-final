@@ -8,12 +8,42 @@
     "teaching_languages": [
       "English"
     ],
-    "deadline": null,
-    "tuition_eur": null,
-    "scholarships": null,
-    "admission_requirements": null,
+    "deadline": "Call One: 15 November 2026; Call Two: 1 March 2027 (spreadsheet; cycle stated in source).",
+    "tuition_eur": 2739,
+    "scholarships": [
+      {
+        "name": "Padua International Excellence Scholarship",
+        "source_excerpt": "Padua International Excellence Scholarship\n- 8 000 евро в год до удержания налогов;\n- полное освобождение от основной университетской платы;\n- для магистратуры финансирование предоставляется максимум на два учебных года.\nКандидат должен одновременно соответствовать следующим условиям:\n- не иметь итальянского гражданства, за исключением случаев двойного гражданства;\n- иметь диплом бакалавра, полученный за пределами Италии;\n- не проживать в Италии на момент подачи заявления;\n- подать заявление на англоязычную программу Университета Падуи в установленный срок; [...]",
+        "source_file": "тимфай сопровод masters - Лист1.csv",
+        "source_row": 2,
+        "verified": false,
+        "award_guaranteed": false
+      },
+      {
+        "name": "Department of Mathematics Tullio Levi-Civita scholarship",
+        "source_excerpt": "Tullio Levi-Civita”\n8 000 евро до вычета применимых налогов за первый учебный год;\nвозможность продлить её ещё на один год;\nмаксимальная общая сумма за два года - 16 000 евро до вычета налогов.\nКандидат с иностранным дипломом должен:\nиметь бакалавриат продолжительностью не менее трёх лет или эквивалентную квалификацию;\nиметь степень по математике либо близкому направлению;\nподтвердить подготовку по алгебре;\nподтвердить подготовку по геометрии;\nиметь знания математического и численного анализа;\nиметь подготовку по теории вероятностей и статистике;\nиметь знания математической физики; [...]",
+        "source_file": "тимфай сопровод masters - Лист1.csv",
+        "source_row": 2,
+        "verified": false,
+        "award_guaranteed": false
+      }
+    ],
+    "admission_requirements": "Предыдущая степень должна быть получена:\nпо математике;\nлибо по близкому направлению при условии наличия достаточной математической подготовки.\n\nКандидат должен подтвердить знания в следующих областях:\nалгебра;\nгеометрия;\nматематический анализ;\nчисленный анализ;\nтеория вероятностей;\nстатистика;\nматематическая физика.\n\nМинимальный средний балл должен составлять 3.0 из 4.0;\n\nЕсли бакалавриат ещё не завершён, вместо окончательного диплома разрешается представить:\nактуальную справку об обучении;\nлибо предварительное подтверждение ожидаемого получения степени;\nактуальную академическую выписку с уже пройденными дисциплинами и оценками.",
     "official_url": "https://matematica.math.unipd.it/en/master/",
-    "source_checked_on": null
+    "source_checked_on": null,
+    "deadline_source_text": "Call One 15.09–15.11.2026\nCall Two 01.12.2026–01.03.2027",
+    "tuition_unit": "per_year",
+    "tuition_details": "2 739 евро в год",
+    "application_fee_notes": "60 евро",
+    "language_requirements_note": "Academic IELTS 6.0",
+    "source_info": {
+      "source_type": "student planning spreadsheet (not independently verified)",
+      "file": "тимфай сопровод masters - Лист1.csv",
+      "spreadsheet_row": 2,
+      "official_website_verified": false,
+      "cycle_note": "Admissions 2027/28; other terms may refer to earlier cycles"
+    },
+    "data_caveat": "Student spreadsheet only; dates, amounts and scholarship rules may be outdated. Verify the current cycle on official university pages. A listed scholarship is NOT a guaranteed award."
   },
   {
     "id": "IT-02",
@@ -24,12 +54,42 @@
     "teaching_languages": [
       "English"
     ],
-    "deadline": null,
-    "tuition_eur": null,
-    "scholarships": null,
-    "admission_requirements": null,
+    "deadline": "29 January 2026 (expired application cycle; NOT a confirmed 2027 deadline).",
+    "tuition_eur": 2800,
+    "scholarships": [
+      {
+        "name": "Talents 4 UniTo",
+        "source_excerpt": "Talents 4 UniTo\n20 000 € За два года обучения\nСтипендия выплачивается четырьмя частями по 5 000 €:\n- 5 000 € — за первый год, выплата в декабре 2026 года при зачислении до 13 ноября 2026 года либо в феврале 2027 года при зачислении в предусмотренный поздний срок.\n- 5 000 € — осенью 2027 года при выполнении требований к результатам первого года.\n- 5 000 € — в марте 2028 года при выполнении условий продления.\n- 5 000 € — осенью 2028 года при выполнении последующих требований по кредитам и оценкам. [...]",
+        "source_file": "Айзия masters сопровод - Лист1.csv",
+        "source_row": 17,
+        "verified": false,
+        "award_guaranteed": false
+      },
+      {
+        "name": "MAECI scholarship",
+        "source_excerpt": "Стипендия правительства Италии MAECI",
+        "source_file": "Айзия masters сопровод - Лист1.csv",
+        "source_row": 17,
+        "verified": false,
+        "award_guaranteed": false
+      }
+    ],
+    "admission_requirements": "Непосредственно подходящие направления предыдущего образования:\n- Математика.\n- Статистика.\n- Физика.\n\nБакалавриат по этим направлениям соответствует профилю программы, но название специальности само по себе не гарантирует допуск. Комиссия дополнительно проверяет изученные дисциплины и подготовку абитуриента.\n\nДругие специальности рассматриваются индивидуально. Например, диплом по прикладной математике, анализу данных, информатике, экономике или инженерному направлению может быть рассмотрен при наличии необходимой математической и количественной подготовки.\n\nВ правилах программы на 2026/2027 установлен следующий порог:\nНе менее 36 итальянских университетских кредитов (CFU) в совокупности по одной или нескольким разрешённым предметным областям.\n\nДля дипломов, полученных за пределами Италии, в правилах приёма также используется ориентир не менее 20% ранее изученных дисциплин или кредитов по соответствующим предметным областям. [...]",
     "official_url": "https://en.unito.it/studying-unito/programs/degree-programs/stochastics-and-data-science",
-    "source_checked_on": null
+    "source_checked_on": null,
+    "deadline_source_text": "Открытие приёма - 25 ноября 2025 года\nЗакрытие приёма - 29 января 2026 года",
+    "tuition_unit": "per_year",
+    "tuition_details": "€2,800 per year",
+    "application_fee_notes": "60€",
+    "language_requirements_note": "Университет требует владения английским языком не ниже B2 по Общеевропейской шкале языковых компетенций",
+    "source_info": {
+      "source_type": "student planning spreadsheet (not independently verified)",
+      "file": "Айзия masters сопровод - Лист1.csv",
+      "spreadsheet_row": 17,
+      "official_website_verified": false,
+      "cycle_note": "Application deadline is from 2025/26 intake; 2027/28 deadline unknown"
+    },
+    "data_caveat": "Student spreadsheet only; dates, amounts and scholarship rules may be outdated. Verify the current cycle on official university pages. A listed scholarship is NOT a guaranteed award."
   },
   {
     "id": "IT-03",
@@ -40,12 +100,42 @@
     "teaching_languages": [
       "English"
     ],
-    "deadline": null,
-    "tuition_eur": null,
-    "scholarships": null,
-    "admission_requirements": null,
+    "deadline": "22 December 2026, 23:59 (first round, 2027/28, as recorded in spreadsheet).",
+    "tuition_eur": 506,
+    "scholarships": [
+      {
+        "name": "Bicocca International Scholarship (BISP)",
+        "source_excerpt": "Bicocca International Scholarship (BISP)\nПо условиям 2026/27:\n- 10 000 евро в год до налогов;\n- освобождение от платы за обучение (административный сбор и региональный налог платятся);\n- 5 стипендий на каждую англоязычную программу, Data Science в списке;\n- для магистратуры — до 2 лет; продление: 40 ECTS к ноябрю и 60 ECTS к марту второго года.\nКандидат должен:\n- не иметь итальянского гражданства и не проживать в Италии;\n- иметь иностранный диплом и быть зачисленной на программу из списка;\n- не учиться ранее в итальянской магистратуре и не получать другие гранты; [...]",
+        "source_file": "тимфай сопровод masters - Лист1.csv",
+        "source_row": 21,
+        "verified": false,
+        "award_guaranteed": false
+      },
+      {
+        "name": "DSU regional scholarship",
+        "source_excerpt": "Региональная стипендия DSU (Milano-Bicocca)\nПо условиям 2026/27 для студента fuori sede:\n- 1-я группа дохода (ISEE до 13 443,97 евро): 8 248 евро в год вместе со стоимостью питания, для студенток STEM — 8 606,40 евро;\n- 2-я группа: 7 172 евро; 3-я группа (ISEE до 26 887,93 евро): 5 857 евро;\n- полное освобождение от университетской платы (региональный налог и гербовый сбор остаются).\nКандидат должен:\n- иметь ISEE не выше 26 887,93 евро и ISPE не выше 58 452,06 евро; [...]",
+        "source_file": "тимфай сопровод masters - Лист1.csv",
+        "source_row": 21,
+        "verified": false,
+        "award_guaranteed": false
+      }
+    ],
+    "admission_requirements": "Программа со свободным доступом (без ограничения мест), но с проверкой требований и собеседованием. Ниже — правила 2026/27; университет опубликует обновлённые требования на 2027/28 к середине ноября 2026 года.\n\nМинимум 30 итальянских кредитов (CFU) в сумме по областям:\n- Информатика — INF/01, ING-INF/05. Программирование, алгоритмы и структуры данных, базы данных;\n- Статистика — SECS-S/01–06. Статистика, теория вероятностей, прикладная статистика, финансовая математика;\n- Математика — MAT/01–09. Математический анализ, линейная алгебра, дискретная математика, дифференциальные уравнения, численные методы;\n- Физика — FIS/01–08.\n\nДля приглашения на собеседование нужно выполнить один из двух вариантов:\nВариант А — диплом по классам L-31 (информатика), L-8 (информационная инженерия), L-41 (статистика), L-30 (физика) или L-35 (математика) с итоговой оценкой не ниже 83/110. [...]",
     "official_url": "https://en.unimib.it/graduate/data-science",
-    "source_checked_on": null
+    "source_checked_on": null,
+    "deadline_source_text": "1-й раунд:\nОткрытие приёма - 22 октября 2026 года\nЗакрытие приёма - 22 декабря 2026 года, 23:59\nСертификат английского - до 5 февраля 2027 года\nДиплом бакалавра - до 31 октября 2027 года\n(официальные даты 2027/28; следующие раунды университет пока не опубликовал)",
+    "tuition_unit": "per_year",
+    "tuition_details": "506 евро в год (2026/27)\nКазахстан — группа 1, программа Data Science — область B:\n- 1-й взнос: 146 евро (гербовый сбор и аванс регионального налога);\n- 2-й взнос: 300 евро фиксированной платы + 60 евро остатка регионального налога.\nДепозит 150 евро вычитается из 2-го взноса.",
+    "application_fee_notes": "€30\n+ депозит €150 при принятии оффера (засчитывается в оплату обучения)",
+    "language_requirements_note": "B2 по Общеевропейской шкале владения иностранными языками\nСертификат не нужен, если бакалавриат полностью преподавался на английском.",
+    "source_info": {
+      "source_type": "student planning spreadsheet (not independently verified)",
+      "file": "тимфай сопровод masters - Лист1.csv",
+      "spreadsheet_row": 21,
+      "official_website_verified": false,
+      "cycle_note": "Admission first-round dates for 2027/28; tuition and scholarships quoted for 2026/27"
+    },
+    "data_caveat": "Student spreadsheet only; dates, amounts and scholarship rules may be outdated. Verify the current cycle on official university pages. A listed scholarship is NOT a guaranteed award."
   },
   {
     "id": "IT-04",
@@ -57,12 +147,42 @@
       "English",
       "Italian"
     ],
-    "deadline": null,
-    "tuition_eur": null,
-    "scholarships": null,
-    "admission_requirements": null,
+    "deadline": "13 April 2026 (expired admissions cycle).",
+    "tuition_eur": 1357.04,
+    "scholarships": [
+      {
+        "name": "ER.GO regional scholarship",
+        "source_excerpt": "ER.GO — региональная стипендия на обучение и проживание (DSU)\nMAECI — стипендия правительства Италии",
+        "source_file": "Айзия masters сопровод - Лист1.csv",
+        "source_row": 19,
+        "verified": false,
+        "award_guaranteed": false
+      },
+      {
+        "name": "MAECI scholarship",
+        "source_excerpt": "MAECI — стипендия правительства Италии",
+        "source_file": "Айзия masters сопровод - Лист1.csv",
+        "source_row": 19,
+        "verified": false,
+        "award_guaranteed": false
+      }
+    ],
+    "admission_requirements": "Первая категория — непосредственно подходящие итальянские квалификации.\n- Трёхлетний университетский диплом по математике.\n- Трёхлетний университетский диплом по физике.\n- Соответствующие итальянские степени классов L-35 (математические науки) и L-30 (физические науки и технологии), а также признанные эквивалентными квалификации прежней системы.\n\nВторая категория — иностранные дипломы.\nДопускается иностранная квалификация высшего образования, которую университет признает подходящей для поступления. Она должна предоставлять право поступать на программу сопоставимого уровня и направления в системе образования страны, где выдана.\nДля диплома бакалавра Казахстана проверка проводится индивидуально. Само название специальности «Математика» или «Прикладная математика» не гарантирует автоматического признания диплома эквивалентом итальянского класса L-35.\n\nМатематика - 48 CFU\nФизика и информатика - 12 CFU\n\nКомиссия рассматривает: [...]",
     "official_url": "https://corsi.unibo.it/2cycle/Mathematics/overview",
-    "source_checked_on": null
+    "source_checked_on": null,
+    "deadline_source_text": "2 февраля — 13 апреля 2026 года",
+    "tuition_unit": "per_year",
+    "tuition_details": "1 357,04 € / год",
+    "application_fee_notes": "-",
+    "language_requirements_note": "B2 по Общеевропейской шкале владения иностранными языками",
+    "source_info": {
+      "source_type": "student planning spreadsheet (not independently verified)",
+      "file": "Айзия masters сопровод - Лист1.csv",
+      "spreadsheet_row": 19,
+      "official_website_verified": false,
+      "cycle_note": "2026 application date; current cycle not independently checked"
+    },
+    "data_caveat": "Student spreadsheet only; dates, amounts and scholarship rules may be outdated. Verify the current cycle on official university pages. A listed scholarship is NOT a guaranteed award."
   },
   {
     "id": "IT-05",
@@ -73,12 +193,42 @@
     "teaching_languages": [
       "English"
     ],
-    "deadline": null,
-    "tuition_eur": null,
-    "scholarships": null,
-    "admission_requirements": null,
+    "deadline": "5 February 2027 (FORECAST from prior cycle, explicitly not an official 2027/28 date).",
+    "tuition_eur": 1160,
+    "scholarships": [
+      {
+        "name": "DSU Toscana",
+        "source_excerpt": "Региональная стипендия DSU Toscana (Borsa di studio DSU)\nВ зависимости от дохода семьи и статуса проживания включает:\n- освобождение от платы за обучение и регионального налога;\n- бесплатное место в резиденции для fuori sede (или компенсацию аренды 3 150 евро);\n- бесплатное питание в столовых DSU (2 раза в день для fuori sede);\n- денежную выплату (суммы по ISEE — в ст. 19 бандо DSU Toscana 2026/27).\nКандидат должен (условия 2026/27):\n- иметь ISEE Parificato не выше 27 000 евро и ISPE не выше 60 000 евро;\n- не иметь уже диплома магистра; [...]",
+        "source_file": "тимфай сопровод masters - Лист1.csv",
+        "source_row": 22,
+        "verified": false,
+        "award_guaranteed": false
+      },
+      {
+        "name": "MAECI scholarship",
+        "source_excerpt": "Стипендия правительства Италии MAECI",
+        "source_file": "тимфай сопровод masters - Лист1.csv",
+        "source_row": 22,
+        "verified": false,
+        "award_guaranteed": false
+      }
+    ],
+    "admission_requirements": "Подходящие направления предыдущего образования (итальянские классы бакалавриата):\n- L-31 Информатика;\n- L-8 Информационная инженерия;\n- L-41 Статистика;\n- L-18 и L-33 Экономика и менеджмент;\n- L-30 Физика;\n- L-35 Математика.\n\nЕсли диплом не из этих классов, допуск возможен при наличии не менее 40 итальянских кредитов (CFU = ECTS) в сумме по одной или нескольким областям:\n- INF/01, ING-INF/05 — информатика и программная инженерия;\n- MAT/* — любая математика;\n- FIS/* — физика;\n- SECS-P/* — экономика, менеджмент, финансы;\n- SECS-S/* — статистика и математические методы экономики;\n- ING-IND/35 — инженерный менеджмент.\n\nМинимальный средний балл университет не публикует. При отборе на 2026/27 учитывали:\n- итоговый средний балл (CGPA);\n- соответствие предметов транскрипта магистратуре;\n- дополнительное образование и опыт работы по CV. [...]",
     "official_url": "https://www.unipi.it/en/education/courses/master-degree/data-science-and-business-informatics-wdb-lm-en/",
-    "source_checked_on": null
+    "source_checked_on": null,
+    "deadline_source_text": "Открытие приёма - ноябрь 2026 года\nЗакрытие приёма - 5 февраля 2027 года\nРезультаты - до 9 марта 2027 года\nUniversitaly - до 30 сентября 2027 года\n(прогноз по прошлому циклу 2026/27, официальных дат на 2027/28 пока нет)",
+    "tuition_unit": "per_year",
+    "tuition_details": "Для Казахстана (страна Upper middle income, коэффициент 0,4): 1 160 евро в год + региональный налог 140 евро + гербовый сбор 16 евро — итого 1 316 евро за первый год (тариф 2026/27).\nМаксимальная ставка для иностранцев — 2 900 евро в год.",
+    "application_fee_notes": "30",
+    "language_requirements_note": "Английский не ниже B2 по Общеевропейской шкале владения иностранными языками.",
+    "source_info": {
+      "source_type": "student planning spreadsheet (not independently verified)",
+      "file": "тимфай сопровод masters - Лист1.csv",
+      "spreadsheet_row": 22,
+      "official_website_verified": false,
+      "cycle_note": "2027/28 deadline is a forecast; 2026/27 financial terms"
+    },
+    "data_caveat": "Student spreadsheet only; dates, amounts and scholarship rules may be outdated. Verify the current cycle on official university pages. A listed scholarship is NOT a guaranteed award."
   },
   {
     "id": "IT-06",
@@ -89,12 +239,50 @@
     "teaching_languages": [
       "English"
     ],
-    "deadline": null,
-    "tuition_eur": null,
-    "scholarships": null,
-    "admission_requirements": null,
+    "deadline": "15 June 2027 (FORECAST from prior cycle, explicitly not an official 2027/28 date).",
+    "tuition_eur": 0,
+    "scholarships": [
+      {
+        "name": "ADISURC regional scholarship",
+        "source_excerpt": "Региональная стипендия ADISURC (Регион Кампания)\nГодовая сумма для fuori sede по бандо 2026/27:\n- ISEE до 17 000 евро — 7 171,11 евро;\n- до 19 833,33 евро — 6 310,50 евро;\n- до 22 666,67 евро — 5 449,90 евро;\n- до 25 500 евро — 4 589,28 евро.\nДополнительно:\n- +15% при ISEE до 12 750 евро; +20% для женщин на STEM-программах из перечня бандо (надбавки не суммируются);\n- место в резиденции и питание — стоимость вычитается из стипендии;\n- возврат регионального налога и университетских взносов.\nКандидат должен (условия 2026/27):\n- иметь ISEE Parificato не выше 25 500 евро; [...]",
+        "source_file": "тимфай сопровод masters - Лист1.csv",
+        "source_row": 23,
+        "verified": false,
+        "award_guaranteed": false
+      },
+      {
+        "name": "Compagnia di San Paolo grant",
+        "source_excerpt": "Compagnia di San Paolo\n- Сайт программы упоминает конкурсные гранты для иностранных студентов; можно подать мотивационное письмо даже после заявки через Universitaly.\n- Актуальный конкурс на 2027/28 университет не публикует — суммы и условия неизвестны; грантов мало.\n\nСтипендия правительства Италии MAECI",
+        "source_file": "тимфай сопровод masters - Лист1.csv",
+        "source_row": 23,
+        "verified": false,
+        "award_guaranteed": false
+      },
+      {
+        "name": "MAECI scholarship",
+        "source_excerpt": "Стипендия правительства Италии MAECI",
+        "source_file": "тимфай сопровод masters - Лист1.csv",
+        "source_row": 23,
+        "verified": false,
+        "award_guaranteed": false
+      }
+    ],
+    "admission_requirements": "Подходящие направления предыдущего образования:\n- бакалавриат по естественно-научному или экономическому направлению.\n\nМинимум кредитов (для всех кандидатов):\n- не менее 30 CFU (= ECTS) в сумме по инженерии, информатике, математике, статистике, физике;\n- из них не менее 6 CFU по информатике и/или информационным технологиям.\n\nМинимальный средний балл для иностранного диплома — 7,5 из 10 (на странице для иностранцев указано «выше 7» — ориентироваться на 7,5).\n\nЧто оценивает комиссия: учебные дисциплины по транскрипту. Балльной системы и вступительного теста нет.\n\nПорядок подачи:\n1. Если все требования выполнены (кредиты, средний балл, сертификат B2) — подавать сразу на Universitaly; форму предварительной оценки при этом заполнять НЕЛЬЗЯ.\n2. Если какое-то требование не выполнено — сначала форма pre-evaluation; при положительном решении — pre-admission letter для Universitaly. [...]",
     "official_url": "https://data-science.dieti.unina.it/index.php/courses/master-degree/learning-style",
-    "source_checked_on": null
+    "source_checked_on": null,
+    "deadline_source_text": "Universitaly (вся процедура) - до 15 июня 2027 года\n(прогноз по прошлому циклу 2026/27, официальных дат на 2027/28 пока нет)",
+    "tuition_unit": "per_year",
+    "tuition_details": "Взнос за обучение для граждан не-ЕС — 0 евро (полное освобождение).\nПлатится только региональный налог 125,50–167,50 евро + гербовый сбор 16 евро — итого до 183,50 евро в год (тарифы 2026/27).",
+    "application_fee_notes": "-",
+    "language_requirements_note": "Английский B2 или выше",
+    "source_info": {
+      "source_type": "student planning spreadsheet (not independently verified)",
+      "file": "тимфай сопровод masters - Лист1.csv",
+      "spreadsheet_row": 23,
+      "official_website_verified": false,
+      "cycle_note": "2027/28 deadline is a forecast; 2026/27 financial terms"
+    },
+    "data_caveat": "Student spreadsheet only; dates, amounts and scholarship rules may be outdated. Verify the current cycle on official university pages. A listed scholarship is NOT a guaranteed award."
   },
   {
     "id": "DE-01",
@@ -105,12 +293,34 @@
     "teaching_languages": [
       "English"
     ],
-    "deadline": null,
+    "deadline": "15 May 2026 (expired winter 2026/27 admissions cycle).",
     "tuition_eur": null,
-    "scholarships": null,
-    "admission_requirements": null,
+    "scholarships": [
+      {
+        "name": "DAAD STEM Study Scholarship",
+        "source_excerpt": "DAAD Study Scholarships for STEM Disciplines",
+        "source_file": "Айзия masters сопровод - Лист1.csv",
+        "source_row": 12,
+        "verified": false,
+        "award_guaranteed": false
+      }
+    ],
+    "admission_requirements": "Кандидат должен иметь законченную первую университетскую степень, эквивалентную немецкому бакалавриату, по одному из следующих направлений:\nматематика;\nбизнес-математика;\nтехноматематика;\nдругое направление с выраженной специализацией в прикладной или численной математике;\nдругое направление с выраженной специализацией в научных вычислениях и достаточным объёмом математической подготовки.\n\nДля кандидатов с дипломом не по математике, бизнес-математике или техноматематике предыдущая программа должна включать не менее 33 зачётных единиц по установленным математическим областям.\n\nНеобходимо подтвердить не менее 18 зачётных единиц по математическому анализу и линейной алгебре. В пройденных дисциплинах должны быть отражены следующие темы:\nмножества и отображения;\nматематическая индукция;\nдействительные и комплексные числа;\nсходимость последовательностей и рядов;\nдифференцирование функций одной переменной;\nтеорема о среднем значении; [...]",
     "official_url": "https://www.tu.berlin/en/studying/study-programs/all-programs-offered/study-course/scientific-computing-m-sc/",
-    "source_checked_on": null
+    "source_checked_on": null,
+    "deadline_source_text": "Для начала обучения в зимнем семестре 2026/27 период подачи заявления установлен:\nначало приёма - 1 апреля 2026 года;\nокончательный дедлайн - 15 мая 2026 года.",
+    "tuition_unit": null,
+    "tuition_details": "379,06 евро за семестр",
+    "application_fee_notes": "75 евро - первая выбранная программа в одном семестре;\n30 евро - каждая дополнительная программа в том же семестре.",
+    "language_requirements_note": "Academic IELTS 6.5",
+    "source_info": {
+      "source_type": "student planning spreadsheet (not independently verified)",
+      "file": "Айзия masters сопровод - Лист1.csv",
+      "spreadsheet_row": 12,
+      "official_website_verified": false,
+      "cycle_note": "2026/27 admission window (expired)"
+    },
+    "data_caveat": "Student spreadsheet only; dates, amounts and scholarship rules may be outdated. Verify the current cycle on official university pages. A listed scholarship is NOT a guaranteed award."
   },
   {
     "id": "DE-02",
@@ -183,12 +393,42 @@
     "teaching_languages": [
       "English"
     ],
-    "deadline": null,
+    "deadline": "4 March (year unspecified in spreadsheet; not confirmed for 2027).",
     "tuition_eur": null,
-    "scholarships": null,
-    "admission_requirements": null,
+    "scholarships": [
+      {
+        "name": "MAECI scholarship",
+        "source_excerpt": "Стипендия правительства Италии MAECI\n\nUniTrento Scholarship для граждан стран вне Европейского союза\n- Для девушек, зачисленных на программы категории STEM, ежегодный размер стипендии составляет 8 500 евро в год.\nДля участия необходимо одновременно соответствовать следующим условиям:\n- быть гражданином страны, не входящей в Европейский союз;\n- на момент подачи заявления проживать за пределами Италии;\n- подавать заявление через конкурс для граждан стран вне Европейского союза, проживающих за границей;\n- быть допущенным и зачисленным на магистратуру Mathematics; [...]",
+        "source_file": "Айзия masters сопровод - Лист1.csv",
+        "source_row": 10,
+        "verified": false,
+        "award_guaranteed": false
+      },
+      {
+        "name": "UniTrento Scholarship",
+        "source_excerpt": "UniTrento Scholarship для граждан стран вне Европейского союза\n- Для девушек, зачисленных на программы категории STEM, ежегодный размер стипендии составляет 8 500 евро в год.\nДля участия необходимо одновременно соответствовать следующим условиям:\n- быть гражданином страны, не входящей в Европейский союз;\n- на момент подачи заявления проживать за пределами Италии;\n- подавать заявление через конкурс для граждан стран вне Европейского союза, проживающих за границей;\n- быть допущенным и зачисленным на магистратуру Mathematics; [...]",
+        "source_file": "Айзия masters сопровод - Лист1.csv",
+        "source_row": 10,
+        "verified": false,
+        "award_guaranteed": false
+      }
+    ],
+    "admission_requirements": "К заявлению необходимо приложить учебный план и академическую выписку, по которым комиссия сможет проверить наличие необходимой математической подготовки. Университет оценивает соответствие предыдущего образования содержанию программы индивидуально. Само наличие диплома по смежной специальности не гарантирует допуска: комиссия должна убедиться, что кандидат изучал достаточный объём математических дисциплин.\n\nПри предварительном отборе учитываются:\nсоответствие предыдущего образования содержанию магистратуры — до 25 баллов;\nакадемические показатели, средний балл, результаты обучения и наличие дополнительного образования — до 20 баллов;\nмотивационное письмо — до 10 баллов;\nдополнительные языковые компетенции — до 5 баллов.\nМаксимальная оценка за документы составляет 60 баллов. Кандидаты, прошедшие предварительный этап, допускаются к письменному вступительному экзамену. [...]",
     "official_url": "https://corsi.unitn.it/en/mathematics-master",
-    "source_checked_on": null
+    "source_checked_on": null,
+    "deadline_source_text": "4 марта",
+    "tuition_unit": null,
+    "tuition_details": "при результате 90 баллов из 100 и выше - полное освобождение от платы за обучение;\n\nпри результате от 70 до 89 баллов - 1 000 евро за год;\n\nпри результате от 60 до 69 баллов - 2 000 евро за год;\n\nпри результате от 50 до 59 баллов - 4 500 евро за год",
+    "application_fee_notes": "30 евро",
+    "language_requirements_note": "Academic IELTS 6.0",
+    "source_info": {
+      "source_type": "student planning spreadsheet (not independently verified)",
+      "file": "Айзия masters сопровод - Лист1.csv",
+      "spreadsheet_row": 10,
+      "official_website_verified": false,
+      "cycle_note": "Application year unspecified; scholarship conditions may be from earlier cycles"
+    },
+    "data_caveat": "Student spreadsheet only; dates, amounts and scholarship rules may be outdated. Verify the current cycle on official university pages. A listed scholarship is NOT a guaranteed award."
   },
   {
     "id": "IT-08",
@@ -199,12 +439,42 @@
     "teaching_languages": [
       "English"
     ],
-    "deadline": null,
-    "tuition_eur": null,
-    "scholarships": null,
-    "admission_requirements": null,
+    "deadline": "Call One: 15 November 2026; Call Two: 1 March 2027 (2027/28 dates as recorded in spreadsheet).",
+    "tuition_eur": 2950,
+    "scholarships": [
+      {
+        "name": "Padua International Excellence Scholarship",
+        "source_excerpt": "Padua International Excellence Scholarship\n- 8 000 евро в год до удержания налогов (две выплаты по 4 000 евро);\n- полное освобождение от основной университетской платы (остаются только региональный налог и гербовый сбор);\n- для магистратуры финансирование предоставляется максимум на два учебных года;\n- университет даёт до 76 таких стипендий на все англоязычные программы (условия 2026/27; условия 2027/28 опубликуют в ноябре 2026 года).\nКандидат должен одновременно соответствовать следующим условиям:\n- не иметь итальянского гражданства, за исключением случаев двойного гражданства; [...]",
+        "source_file": "тимфай сопровод masters - Лист1.csv",
+        "source_row": 20,
+        "verified": false,
+        "award_guaranteed": false
+      },
+      {
+        "name": "Data Science departmental scholarship",
+        "source_excerpt": "Departmental scholarship) для Data Science\nНа 2026/27 Департамент математики финансировал 2 стипендии именно для Data Science. Условия те же, что у Padua International Excellence Scholarship:\n- 8 000 евро в год до удержания налогов + полное освобождение от основной университетской платы;\n- максимум на два учебных года.\nКандидат должен: не иметь итальянского гражданства, иметь диплом бакалавра не из Италии, не проживать в Италии, подать заявку на программу в срок, не получать другие стипендии. [...]",
+        "source_file": "тимфай сопровод masters - Лист1.csv",
+        "source_row": 20,
+        "verified": false,
+        "award_guaranteed": false
+      }
+    ],
+    "admission_requirements": "Непосредственно подходящие направления предыдущего образования:\n- Математика.\n- Статистика.\n- Информатика / Computer Science.\n- Инженерия и физика с сильной математической и программистской частью.\n\nУниверситет требует бакалавриат не менее трёх лет и «доказанные знания» по:\n- Математике — математический анализ, линейная алгебра;\n- Теории вероятностей;\n- Информатике — программирование и алгоритмы.\n\nДля итальянских дипломов установлен порог (для иностранцев комиссия смотрит предметы и оценки, но это хороший ориентир):\n- всего не менее 30 CFU в областях MAT/01–09 (математика), SECS-S/01 (статистика), SECS-S/06 (математические методы экономики и финансов), INF/01 (информатика), ING-INF/05 (системы обработки информации);\n- из них не менее 12 CFU в математике/статистике;\n- и не менее 6 CFU в информатике;\n- итоговая оценка не ниже 85/110.\n\nДля иностранных абитуриентов комиссия проводит: [...]",
     "official_url": "https://www.unipd.it/en/corsi-di-laurea/data-science",
-    "source_checked_on": null
+    "source_checked_on": null,
+    "deadline_source_text": "Официальные даты на 2027/28:\nCall One: открытие приёма - 15 сентября 2026 года\nЗакрытие приёма - 15 ноября 2026 года (23:59 по центральноевропейскому времени)\nCall Two: открытие приёма - 1 декабря 2026 года\nЗакрытие приёма - 1 марта 2027 года\nСтипендии распределяются в основном по Call One.",
+    "tuition_unit": "per_year",
+    "tuition_details": "2 950 евро в год (страница программы, приём 2027/28).\nДля студентов не из ЕС, не проживающих в Италии, это фиксированная сумма, которая не пересчитывается по доходу семьи: по правилам Падуи снижение платы по ISEE доступно только гражданам ЕС.\nПониженный тариф для «особо бедных стран» к Казахстану не относится.\nДополнительно при зачислении: региональный налог 192 евро + гербовый сбор 16 евро (тарифы 2026/27).\nПлату полностью снимают Padua International Excellence Scholarship, стипендия факультета, а также освобождение от платы для получателя региональной стипендии DSU.",
+    "application_fee_notes": "60 евро",
+    "language_requirements_note": "IELTS Academic минимум 6.0",
+    "source_info": {
+      "source_type": "student planning spreadsheet (not independently verified)",
+      "file": "тимфай сопровод masters - Лист1.csv",
+      "spreadsheet_row": 20,
+      "official_website_verified": false,
+      "cycle_note": "Admission first-round dates for 2027/28; some scholarship conditions from 2026/27"
+    },
+    "data_caveat": "Student spreadsheet only; dates, amounts and scholarship rules may be outdated. Verify the current cycle on official university pages. A listed scholarship is NOT a guaranteed award."
   },
   {
     "id": "DE-05",
@@ -215,12 +485,34 @@
     "teaching_languages": [
       "English"
     ],
-    "deadline": null,
+    "deadline": "15 January (winter/summer intake) or 15 May (winter only), year unspecified; check current cycle.",
     "tuition_eur": null,
-    "scholarships": null,
-    "admission_requirements": null,
+    "scholarships": [
+      {
+        "name": "DAAD STEM Study Scholarship",
+        "source_excerpt": "DAAD Study Scholarships for STEM Disciplines\n- 992 евро в месяц;\n- выплаты на медицинское страхование;\n- выплаты на страхование от несчастных случаев;\n- выплаты на страхование гражданской ответственности;\n- ежегодное пособие на учебные расходы в размере 460 евро;\n- компенсацию транспортных расходов в соответствии со ставками DAAD - предоставляется по заявлению;\n- финансирование от 10 до 24 месяцев в зависимости от стандартной продолжительности программы.\nКандидат должен:\n- происходить из страны, включённой DAAD в перечень развивающихся стран или стран с формирующейся экономикой; [...]",
+        "source_file": "Айзия masters сопровод - Лист1.csv",
+        "source_row": 11,
+        "verified": false,
+        "award_guaranteed": false
+      }
+    ],
+    "admission_requirements": "Необходимо соответствовать следующим обязательным требованиям:\nиметь степень бакалавра по математике либо по родственному направлению;\nиметь итоговую оценку не ниже 2,5 по немецкой системе оценивания;\nнабрать во время предыдущего высшего образования не менее 120 зачётных единиц по математическим дисциплинам;\nподтвердить необходимое знание английского языка.\n\nДля кандидатов, получивших бакалаврскую степень за пределами Европейского союза, отборочная комиссия отдельно оценивает соответствие математической подготовки содержанию программы.\n\nПо представленным документам проверяется наличие необходимых знаний в следующих областях:\nматематический анализ;\nлинейная алгебра;\nосновы вычислительной математики;\nтеория вероятностей;\nдискретная математика;\nуглублённая подготовка как минимум в одной из шести основных областей математики, представленных в University of Bonn.\n\nДля международного кандидата требуются:\nрезюме в табличной форме; [...]",
     "official_url": "https://www.uni-bonn.de/en/studying/degree-programs/degree-programs-a-z/mathematics-msc",
-    "source_checked_on": null
+    "source_checked_on": null,
+    "deadline_source_text": "две подачи: \nДо 15 января можно подать заявление:\nна летний семестр, начинающийся в апреле того же года;\nна зимний семестр, начинающийся в октябре того же года.\nПортал для этого периода обычно открывается 1 декабря.\n\n15 мая\nДо 15 мая можно подать заявление только на зимний семестр, начинающийся в октябре.\nПортал обычно открывается 1 апреля.",
+    "tuition_unit": null,
+    "tuition_details": "363,07 евро за семестр",
+    "application_fee_notes": "-",
+    "language_requirements_note": "Academic IELTS 6.0",
+    "source_info": {
+      "source_type": "student planning spreadsheet (not independently verified)",
+      "file": "Айзия masters сопровод - Лист1.csv",
+      "spreadsheet_row": 11,
+      "official_website_verified": false,
+      "cycle_note": "Recurring admission periods; scholarship terms refer to 2027/28"
+    },
+    "data_caveat": "Student spreadsheet only; dates, amounts and scholarship rules may be outdated. Verify the current cycle on official university pages. A listed scholarship is NOT a guaranteed award."
   },
   {
     "id": "DE-06",
@@ -231,11 +523,33 @@
     "teaching_languages": [
       "English"
     ],
-    "deadline": null,
+    "deadline": "15 January 2027 (spreadsheet; independent confirmation required).",
     "tuition_eur": null,
-    "scholarships": null,
-    "admission_requirements": null,
+    "scholarships": [
+      {
+        "name": "Deutschlandstipendium",
+        "source_excerpt": "Deutschlandstipendium\nДеньги на проживание: 300 € ежемесячно\n\nАкадемическая успеваемость:\n- При первой заявке в первом семестре магистратуры требуется оценка предыдущего диплома или оценка, использованная при поступлении, не хуже 2,0 по немецкой шкале.\n- При первой заявке на более позднем семестре требуется средний балл не хуже 2,0, а объём выполненных учебных обязательств должен соответствовать учебному плану до предыдущего семестра.\n- Для последующего продления финансирования нужен средний балл не хуже 2,5, при выполнении предусмотренных учебным планом обязательств. [...]",
+        "source_file": "тимфай сопровод masters - Лист1.csv",
+        "source_row": 8,
+        "verified": false,
+        "award_guaranteed": false
+      }
+    ],
+    "admission_requirements": "Профильные специальности, прямо указанные в положении:\n- Математика.\n- Техническая математика.\n- Экономическая математика.\n\nСмежные специальности, прямо упомянутые университетом:\n- Физика.\n- Инженерные науки.\n- Информатика.\n\nГлавный опубликованный количественный порог для обладателей смежного диплома:\nМатематические дисциплины — минимум 45 ECTS. \n\nУниверситет также указывает следующие области подготовки:\n1. Функциональный анализ или теория дифференциальных уравнений. Необходимы базовые знания хотя бы в одной из этих областей для соответствующей части устного вступительного экзамена.\n2. Численные методы или оптимизация. Необходимы базовые знания хотя бы в одной из этих областей для соответствующей части экзамена.\n3. Математическое рассуждение на английском языке. Проверяется способность обсуждать математические задачи, методы и, например, содержание бакалаврской работы. [...]",
     "official_url": "https://www.nat.fau.eu/degree-program/computational-and-applied-mathematics-cam-m-sc/",
-    "source_checked_on": null
+    "source_checked_on": null,
+    "deadline_source_text": "15 января 2027 года",
+    "tuition_unit": null,
+    "tuition_details": "2 000 € / семестр",
+    "application_fee_notes": "100€",
+    "language_requirements_note": "Общий балл: 5.5",
+    "source_info": {
+      "source_type": "student planning spreadsheet (not independently verified)",
+      "file": "тимфай сопровод masters - Лист1.csv",
+      "spreadsheet_row": 8,
+      "official_website_verified": false,
+      "cycle_note": "2027 admission reference; scholarship dates refer to 2027"
+    },
+    "data_caveat": "Student spreadsheet only; dates, amounts and scholarship rules may be outdated. Verify the current cycle on official university pages. A listed scholarship is NOT a guaranteed award."
   }
 ]

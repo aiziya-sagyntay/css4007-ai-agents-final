@@ -1,6 +1,66 @@
 """Check high-risk claims against local tool evidence."""
 
 import re
+from datetime import date
+
+
+def _canonical_date(raw):
+    """Normalize supported application-date formats to ISO yyyy-mm-dd."""
+    value = raw.strip().lower().replace(",", "")
+    if re.fullmatch(r"20\d{2}-\d{2}-\d{2}", value):
+        try:
+            return date.fromisoformat(value).isoformat()
+        except ValueError:
+            return None
+
+    months = {
+        name: i for i, name in enumerate(
+            ("jan", "feb", "mar", "apr", "may", "jun",
+             "jul", "aug", "sep", "oct", "nov", "dec"), 1
+        )
+    }
+    # Some catalog source notes preserve the Russian dates used in
+    # the original student spreadsheets.
+    months.update({
+        "янв": 1, "фев": 2, "мар": 3, "апр": 4,
+        "мая": 5, "май": 5, "июн": 6, "июл": 7,
+        "авг": 8, "сен": 9, "окт": 10, "ноя": 11,
+        "дек": 12,
+    })
+    parts = value.split()
+    if len(parts) != 3:
+        return None
+    if parts[0].isdigit():
+        day_text, month_text, year_text = parts
+    else:
+        month_text, day_text, year_text = parts
+    try:
+        return date(
+            int(year_text), months[month_text[:3]], int(day_text)
+        ).isoformat()
+    except (ValueError, KeyError):
+        return None
+
+
+def _parse_euro_amount(raw):
+    """Read English and European thousands/decimal separators."""
+    value = raw.strip().rstrip(".,").replace(" ", "")
+    if "," in value and "." in value:
+        decimal_sep = "," if value.rfind(",") > value.rfind(".") else "."
+        group_sep = "." if decimal_sep == "," else ","
+        value = value.replace(group_sep, "").replace(decimal_sep, ".")
+    elif "," in value or "." in value:
+        sep = "," if "," in value else "."
+        segments = value.split(sep)
+        if len(segments) > 2 or (len(segments) == 2 and len(segments[1]) == 3):
+            value = value.replace(sep, "")
+        else:
+            value = value.replace(sep, ".")
+    try:
+        return float(value)
+    except ValueError:
+        return None
+
 
 
 def _values(data, field):
@@ -59,7 +119,7 @@ def verify_answer(answer, tool_outputs):
             text
         )
         negated_guarantee = re.search(
-            r"\b(?:not|never|no|without)\b.{0,35}"
+            r"\b(?:not|never|no|none|neither|without)\b.{0,35}"
             r"\b(?:guaranteed|guarantees?|assured)\b",
             text
         )
@@ -87,80 +147,200 @@ def verify_answer(answer, tool_outputs):
         ):
             issues.append("unsupported_scholarship_guarantee")
 
-    # Collect tuition values actually present in tool results.
+    # Verify tuition using both the amount and its financial role.
+    # Tuition, scholarship awards, application fees and payment installments
+    # may all appear together in comparisons; only explicit TUITION amounts
+    # should be checked against annual tuition_eur values.
     known_fees = set()
+    known_fee_components = set()
+
+    euro_pattern = re.compile(
+        r"€\s*([0-9][0-9,.]*)"
+        r"|\bEUR\s*([0-9][0-9,.]*)"
+        r"|\b([0-9][0-9,.]*)\s*(?:EUR|euros?|евро)\b",
+        re.I
+    )
 
     for output in outputs:
         for value in _values(output, "tuition_eur"):
             try:
-                known_fees.add(
-                    float(str(value).replace(",", ""))
-                )
+                known_fees.add(float(str(value).replace(",", "")))
             except (ValueError, TypeError):
                 continue
+        for detail in _values(output, "tuition_details"):
+            for entry in euro_pattern.finditer(str(detail)):
+                amount = _parse_euro_amount(
+                    next(group for group in entry.groups() if group)
+                )
+                if amount is not None:
+                    known_fee_components.add(amount)
 
-    # Check numerical tuition claims only when the surrounding sentence
-    # identifies the amount as tuition. A living allowance or scholarship
-    # amount must not be misclassified as a tuition fee.
-    fee_pattern = (
-        r"€\s*([\d,]+(?:\.\d+)?)\b"
-        r"|\bEUR\s*([\d,]+(?:\.\d+)?)\b"
-        r"|\b([\d,]+(?:\.\d+)?)\s*(?:EUR|euros?)\b"
+    financial_labels = re.compile(
+        r"\b(?:"
+        # "tuition waiver" is a benefit, not the amount of tuition.
+        r"(?P<non_tuition>"
+        r"tuition\s+(?:waivers?|exemptions?)|"
+        r"scholarships?|bursar(?:y|ies)|grants?|awards?|"
+        r"funding|stipends?|living\s+(?:allowances?|costs?|expenses?)|"
+        r"housing|accommodation|rents?|support|financial\s+aid|"
+        r"benefits?|waivers?|exemptions?|"
+        r"application\s+fees?|administrative\s+fees?|"
+        r"regional\s+tax(?:es)?|deposits?|"
+        r"installments?|instalments?|payments?)"
+        r"|(?P<tuition>tuition(?:\s+fees?)?|"
+        r"study\s+fees?|annual\s+fees?|yearly\s+fees?|"
+        r"university\s+fees?)"
+        r")\b",
+        re.I
     )
 
-    for match in re.finditer(fee_pattern, answer, re.I):
-        # Inspect the sentence or table cell containing this euro amount.
-        # Avoid unrelated amounts (rent, stipends, travel, application fees).
+    for match in euro_pattern.finditer(answer):
+        amount = _parse_euro_amount(
+            next(group for group in match.groups() if group)
+        )
+        if amount is None or amount in known_fees:
+            continue
+
+        # Limits prevent a previous tuition sentence/column from
+        # misclassifying a later scholarship or living allowance.
         left = max(
             answer.rfind(".", 0, match.start()),
             answer.rfind("\n", 0, match.start()),
             answer.rfind("|", 0, match.start()),
+            answer.rfind(";", 0, match.start()),
         )
         right_candidates = [
             pos for pos in (
                 answer.find(".", match.end()),
                 answer.find("\n", match.end()),
                 answer.find("|", match.end()),
+                answer.find(";", match.end()),
             ) if pos >= 0
         ]
         right = min(right_candidates) if right_candidates else len(answer)
-        context = answer[left + 1:right].lower()
-        if not re.search(r"\b(?:tuition|tuition fees?|study fees?)\b", context):
-            continue
+        preceding = answer[left + 1:match.start()][-85:]
+        following = answer[match.end():right][:55]
+        before_labels = list(financial_labels.finditer(preceding))
+        after_labels = list(financial_labels.finditer(following))
+        before = before_labels[-1] if before_labels else None
+        after = after_labels[0] if after_labels else None
 
-        value = float(
-            next(g for g in match.groups() if g).replace(",", "")
-        )
-        if value not in known_fees:
+        tuition_claim = False
+        if before is not None and len(preceding) - before.end() <= 60:
+            tuition_claim = bool(before.group("tuition"))
+            # E.g. "tuition €506 and €10,000 annual support".
+            # The post-amount support label is more specific to €10,000.
+            if (tuition_claim and after is not None
+                    and after.group("non_tuition")
+                    and after.start() <= 32
+                    and (len(preceding) - before.end()) > after.start()):
+                tuition_claim = False
+        elif after is not None and after.start() <= 30:
+            tuition_claim = bool(after.group("tuition"))
+
+        # In Markdown tuition comparison rows, amounts often sit in cells
+        # under a single tuition label in the first cell.
+        if before is None and after is None:
+            row_start = answer.rfind("\n", 0, match.start()) + 1
+            row_end = answer.find("\n", match.end())
+            if row_end < 0:
+                row_end = len(answer)
+            row = answer[row_start:row_end]
+            if row.lstrip().startswith("|"):
+                cells = row.split("|")
+                first_cell = cells[1] if len(cells) > 1 else ""
+                labels = list(financial_labels.finditer(first_cell))
+                if labels:
+                    tuition_claim = bool(labels[-1].group("tuition"))
+
+        # A source may explicitly break down an annual charge into
+        # deposits, administrative fees and installment amounts.
+        # These are not separate annual tuition claims.
+        detail_context = preceding + " " + following
+        is_component = bool(re.search(
+            r"\b(?:installments?|instalments?|payments?|"
+            r"deposits?|administrative|regional\s+tax|"
+            r"first\s+instalment|second\s+instalment)\b",
+            detail_context, re.I
+        ))
+        if tuition_claim and amount not in known_fees:
+            if amount in known_fee_components and is_component:
+                continue
             issues.append("unsupported_tuition_amount")
             break
 
-    # Compare application deadlines with recorded data.
-    known_deadlines = [
-        str(value).lower()
-        for output in outputs
-        for value in _values(output, "deadline")
-    ]
-
-    date_pattern = (
-        r"\b20\d{2}-\d{2}-\d{2}\b"
-        r"|\b\d{1,2}\s+"
+    # Distinguish application closing dates from document submission
+    # dates. A spreadsheet may include both; treating *every* date in
+    # a line containing "deadline" as an application deadline gives
+    # false positives on comparison tables.
+    month_name = (
         r"(?:Jan\w*|Feb\w*|Mar\w*|Apr\w*|May|Jun\w*|"
-        r"Jul\w*|Aug\w*|Sep\w*|Oct\w*|Nov\w*|Dec\w*)"
-        r"\s+20\d{2}\b"
-        r"|\b(?:Jan\w*|Feb\w*|Mar\w*|Apr\w*|May|Jun\w*|"
-        r"Jul\w*|Aug\w*|Sep\w*|Oct\w*|Nov\w*|Dec\w*)"
-        r"\s+\d{1,2},?\s+20\d{2}\b"
+        r"Jul\w*|Aug\w*|Sep\w*|Oct\w*|Nov\w*|Dec\w*|"
+        r"янв\w*|фев\w*|мар\w*|апр\w*|ма[йя]|"
+        r"июн\w*|июл\w*|авг\w*|сен\w*|окт\w*|"
+        r"ноя\w*|дек\w*)"
+    )
+    date_pattern = re.compile(
+        r"\b20\d{2}-\d{2}-\d{2}\b"
+        r"|\b\d{1,2}\s+" + month_name + r"\s+20\d{2}\b"
+        r"|\b" + month_name + r"\s+\d{1,2},?\s+20\d{2}\b",
+        re.I
     )
 
+    def date_values(source):
+        return {
+            parsed for found in date_pattern.finditer(str(source))
+            if (parsed := _canonical_date(found.group())) is not None
+        }
+
+    # The normalized `deadline` field contains application deadlines.
+    known_application_dates = set()
+    known_document_dates = set()
+    for output in outputs:
+        for raw in _values(output, "deadline"):
+            known_application_dates.update(date_values(raw))
+
+        # The original catalog retains document requirements in
+        # `deadline_source_text`, often as Russian-language lines.
+        for raw in _values(output, "deadline_source_text"):
+            for source_line in str(raw).splitlines():
+                if re.search(
+                    r"сертификат|диплом|документ|certificate|"
+                    r"diploma|degree|document",
+                    source_line, re.I
+                ):
+                    known_document_dates.update(date_values(source_line))
+
     for line in lines:
-        if re.search(
-            r"\b(?:deadline|apply by|applications? close)\b",
+        # The heading for a comparison table is inherited by the
+        # whole row, so prioritize an explicit document-deadline label.
+        document_context = bool(re.search(
+            r"(?:document(?:\s+submission)?\s+deadlines?|"
+            r"certificate\s+(?:submission\s+)?deadlines?|"
+            r"degree\s+(?:submission\s+)?deadlines?|"
+            r"documents?\s+due)", line, re.I
+        ))
+        application_context = bool(re.search(
+            r"\b(?:application deadline|deadline|apply by|applications? close|"
+            r"admission deadline)\b",
             line, re.I
-        ):
-            match = re.search(date_pattern, line, re.I)
-            if match and match.group().lower() not in known_deadlines:
-                issues.append("unsupported_application_deadline")
+        ))
+        # Don't treat dates from a document-submission row as
+        # application deadlines merely because the row also contains
+        # "not the application deadline".
+        if document_context:
+            allowed = known_document_dates
+            issue = "unsupported_document_deadline"
+        elif application_context:
+            allowed = known_application_dates
+            issue = "unsupported_application_deadline"
+        else:
+            continue
+
+        for found in date_pattern.finditer(line):
+            stated = _canonical_date(found.group())
+            if stated is None or stated not in allowed:
+                issues.append(issue)
                 break
 
     # Compare explicit search-result counts with the actual tool result.

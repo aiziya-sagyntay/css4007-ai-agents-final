@@ -73,7 +73,7 @@ class TestCatalog(unittest.TestCase):
         self.assertIsNone(result)
 
     def test_07_unknown_scholarships(self):
-        result = find_scholarships("IT-02", self.path)
+        result = find_scholarships("DE-02", self.path)
         self.assertEqual(result["status"], "unknown")
 
     def test_08_duplicate_id(self):
