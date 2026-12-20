@@ -120,27 +120,41 @@ def verify_answer(answer, tool_outputs):
     for line in lines:
         text = line.lower()
 
-        # The local tools cannot verify websites live.
-        web_claim = re.search(
-            r"\b(?:verified|checked|confirmed|visited|reviewed)\b"
-            r".{0,90}\b(?:official|websites?|online|live sources?)\b",
-            text
-        )
-        negated_web = re.search(
-            r"\b(?:not|never|haven't|hasn't|cannot)\s+"
-            r"(?:been\s+)?"
-            r"(?:verified|checked|confirmed|visited|reviewed)\b",
-            text
-        )
+        # Check each website-verification assertion separately.
+        web_text = re.sub(r"[*_`]", "", text)
+        modifiers = r"(?:(?:been|be|being|independently|officially|personally|fully|yet|recently|directly|still)\s+)*"
 
-        future_check = re.search(
-            r"\b(?:must|should|needs? to|has to|ought to)\s+"
-            r"(?:still\s+)?be\s+"
-            r"(?:verified|checked|confirmed|visited|reviewed)\b",
-            text
-        )
-        if web_claim and not (negated_web or future_check):
-            issues.append("unverified_web_check")
+        for claim in re.finditer(
+            r"\b(?:verified|checked|confirmed|visited|reviewed)\b",
+            web_text
+        ):
+            following = re.split(
+                r"[.;!?]", web_text[claim.end():], maxsplit=1
+            )[0][:90]
+
+            if not re.search(
+                r"\b(?:official|websites?|online|live sources?)\b",
+                following
+            ):
+                continue
+
+            prefix = web_text[:claim.start()]
+
+            negated = re.search(
+                r"\b(?:not|never|cannot|haven['’]t|hasn['’]t|hadn['’]t|didn['’]t|wasn['’]t|weren['’]t|isn['’]t|aren['’]t|can['’]t)\s+"
+                + modifiers + r"$",
+                prefix
+            )
+
+            planned = re.search(
+                r"\b(?:must|should|needs? to|has to|ought to)\s+"
+                r"(?:still\s+)?be\s+" + modifiers + r"$",
+                prefix
+            )
+
+            if not (negated or planned):
+                issues.append("unverified_web_check")
+                break
 
         # Never claim guaranteed scholarships without verification.
         guarantee = re.search(
