@@ -64,3 +64,18 @@ Output verification passed without flagged issues.
 The workflow remained partial due to a prior
 unsuccessful search. Official website verification
 was not performed.
+
+## Final review regression checks
+
+Executed on 2026-12-21 against the corrected local project:
+- 132 Python tests passed, including eight comparison/demo regressions.
+- 10 instructor Node.js tests passed.
+- Repository validation passed.
+- Three offline scenarios passed: completed workflow, missing data with plan revision,
+  and a fabricated answer withheld by verification.
+
+The comparison verifier now handles column-oriented tool results and the comparison
+includes source text for document dates. Offline scenarios match the enriched catalog.
+The earlier 80/124-test counts describe earlier revisions, not the current suite.
+No new live OpenAI request or official-university-source check was made in this review.
+The earlier live run is recorded separately in evidence/live-catalog-test-2026-12-20.md.

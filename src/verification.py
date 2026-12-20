@@ -75,6 +75,36 @@ def _values(data, field):
             yield from _values(value, field)
 
 
+def _normalize_tool_outputs(outputs):
+    """Read comparison columns as program records without changing tool data."""
+    normalized = []
+    for output in outputs:
+        data = output.get("data") if isinstance(output, dict) else None
+        comparison = data.get("comparison") if isinstance(data, dict) else None
+        program_ids = data.get("programs") if isinstance(data, dict) else None
+        if (
+            isinstance(output, dict)
+            and output.get("status") == "ok"
+            and isinstance(comparison, dict)
+            and isinstance(program_ids, list)
+            and all(isinstance(pid, str) for pid in program_ids)
+        ):
+            records = [
+                {
+                    "id": pid,
+                    **{
+                        field: column.get(pid)
+                        for field, column in comparison.items()
+                        if isinstance(column, dict) and pid in column
+                    },
+                }
+                for pid in program_ids
+            ]
+            output = {**output, "data": {**data, "comparison": records}}
+        normalized.append(output)
+    return normalized
+
+
 def verify_answer(answer, tool_outputs):
     """Flag selected unsupported claims in an LLM answer."""
 
@@ -82,7 +112,9 @@ def verify_answer(answer, tool_outputs):
         return {"passed": False, "issues": ["empty_answer"]}
 
     issues = []
-    outputs = tool_outputs if isinstance(tool_outputs, list) else []
+    outputs = _normalize_tool_outputs(
+        tool_outputs if isinstance(tool_outputs, list) else []
+    )
     lines = answer.splitlines()
 
     for line in lines:

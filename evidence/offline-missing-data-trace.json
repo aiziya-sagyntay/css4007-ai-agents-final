@@ -1,0 +1,147 @@
+{
+  "status": "partial",
+  "stop_reason": "Some information was unavailable",
+  "rounds": 4,
+  "tool_call_count": 3,
+  "error_count": 1,
+  "plan": [
+    {
+      "step": 1,
+      "status": "completed"
+    },
+    {
+      "step": 2,
+      "status": "completed"
+    },
+    {
+      "step": 3,
+      "status": "failed"
+    },
+    {
+      "step": 4,
+      "status": "completed"
+    },
+    {
+      "step": 5,
+      "status": "completed"
+    },
+    {
+      "step": 6,
+      "status": "completed"
+    }
+  ],
+  "verification": {
+    "passed": true,
+    "issues": []
+  },
+  "events": [
+    {
+      "sequence": 1,
+      "event": "goal_received"
+    },
+    {
+      "sequence": 2,
+      "event": "plan_created",
+      "step_count": 4
+    },
+    {
+      "sequence": 3,
+      "event": "step_started",
+      "step_index": 0
+    },
+    {
+      "sequence": 4,
+      "event": "tool_call",
+      "tool": "search_programs",
+      "outcome": "ok",
+      "argument_fields": [
+        "country",
+        "field",
+        "language"
+      ]
+    },
+    {
+      "sequence": 5,
+      "event": "step_completed",
+      "step_index": 0
+    },
+    {
+      "sequence": 6,
+      "event": "step_started",
+      "step_index": 1
+    },
+    {
+      "sequence": 7,
+      "event": "tool_call",
+      "tool": "get_program_details",
+      "outcome": "ok",
+      "argument_fields": [
+        "program_id"
+      ]
+    },
+    {
+      "sequence": 8,
+      "event": "step_completed",
+      "step_index": 1
+    },
+    {
+      "sequence": 9,
+      "event": "step_started",
+      "step_index": 2
+    },
+    {
+      "sequence": 10,
+      "event": "tool_call",
+      "tool": "find_scholarships",
+      "outcome": "missing_or_error",
+      "argument_fields": [
+        "program_id"
+      ]
+    },
+    {
+      "sequence": 11,
+      "event": "step_failed",
+      "step_index": 2
+    },
+    {
+      "sequence": 12,
+      "event": "plan_revised",
+      "reason": "missing_data_or_tool_error"
+    },
+    {
+      "sequence": 13,
+      "event": "step_started",
+      "step_index": 3
+    },
+    {
+      "sequence": 14,
+      "event": "step_completed",
+      "step_index": 3
+    },
+    {
+      "sequence": 15,
+      "event": "step_started",
+      "step_index": 4
+    },
+    {
+      "sequence": 16,
+      "event": "step_completed",
+      "step_index": 4
+    },
+    {
+      "sequence": 17,
+      "event": "step_started",
+      "step_index": 5
+    },
+    {
+      "sequence": 18,
+      "event": "step_completed",
+      "step_index": 5
+    },
+    {
+      "sequence": 19,
+      "event": "agent_stopped",
+      "status": "partial"
+    }
+  ]
+}

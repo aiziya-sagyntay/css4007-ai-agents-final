@@ -107,6 +107,7 @@ def compare_programs(first_id, second_id):
         "field",
         "teaching_languages",
         "deadline",
+        "deadline_source_text",
         "tuition_eur",
         "tuition_unit",
         "tuition_details",

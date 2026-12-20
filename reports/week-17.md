@@ -1,57 +1,53 @@
-# Semester Week 17 Progress Report — Prepared Draft
-
-**Prepared 20 December 2026, before the Week 17 window (21–22 December).** This is a preparation document and **not evidence that Week 17 has already occurred or received credit**. Update it only with real actions and commits from 21–22 December before submitting.
+# Semester Week 17 Progress Report
 
 ## Completed Work
 
-The source code, evaluation plan, final report draft, research-paper slides, and defense instructions were prepared before Week 17. During the final window, the student will check these artifacts and record only the actual final submission/defense actions carried out.
+On 2026-12-21, applied the final review fixes and executed the checks below in Colab.
+Corrected comparison-only answer verification, included document-date source text in
+comparison results, added eight regression tests and regenerated offline evidence.
+Updated the final documentation with the actual observed test counts.
 
 ## Important Commits
 
-The Week 17 commit has not yet been created. After the last push, record the actual hash from `git log -1 --oneline` and submit it with the fork URL. Do not invent or backdate commit metadata.
+Reviewed baseline: `cdd1c9bcd156b98904db0955b17967a4c4db18c4`.
+The corrective commit and push are separate subsequent actions. Record the actual
+final SHA from the Git output when those actions have succeeded; no new SHA is
+claimed in this report before that happens.
 
 ## Current Functionality
 
-GradPath's prepared final implementation offers four read-only catalog tools, model-selected execution, planning, state, bounded retries and stop conditions, basic prompt-injection filtering, answer verification, and trace export. Offline test evidence is stored under `evidence/`.
+Four LLM-callable read-only tools, rule-based planning and adaptation, execution
+state, bounded retries, permission checks, verification, and structural traces.
+132 Python tests and 10 Node.js tests passed in this run.
+Three offline scenarios were checked: completed, missing-data partial, and rejected-answer partial.
 
 ## Problems Encountered
 
-Final-window actions are pending: final GitHub sync and human demonstration cannot be honestly documented in advance.
+Comparison tool outputs used a column-oriented format that the fee verifier did not
+read correctly. The original offline demo expected missing Turin scholarships even
+after those records were added to the catalog.
 
 ## Solutions
 
-Use `docs/defense-guide.md` for the live demonstration, repeat the test suite in Colab, then commit any actual fixes and report the final SHA. Update this report with exactly what happened.
+Normalized comparison evidence inside verification without mutating original tool
+results. Preserved document-date source text. Separated successful, missing-data and
+fabricated-answer demo cases and tested them against the current catalog.
 
 ## What I Learned
 
-The final delivery must separate verified results from planned work and preserve traceable GitHub commit evidence.
+A passing test suite can miss another valid tool-call path. Regression tests must
+cover both full-program records and comparison-only evidence. Demo assertions must
+remain consistent with the dataset.
 
 ## Next Week
 
-This is the final shortened reporting window. After submission, no further development milestones are scheduled by the project specification.
+This is the final submission window. Review and commit the corrections, push them,
+submit the actual final SHA and fork URL, and demonstrate the final project and paper.
+A new live demonstration and submission are pending; they are not claimed as done here.
 
+## Earlier preparation
 
-### Catalog enrichment from student planning spreadsheets
-
-Eleven exact program matches were enriched with historical or estimated
-financial and admission details from the student's CSV planning sheets.
-The tool outputs now expose source row, cycle, and unverified status.
-Four unmatched programs remain unknown rather than inheriting incorrect
-information from similarly named degree courses. Tests cover provenance,
-expired dates, and scholarships. No official live verification was performed.
-
-
-### Final preparation: enriched catalog API test
-
-On 20 December 2026, before the Week 17 submission
-window, GradPath was tested with the real OpenAI API.
-
-The final live test completed in 8 rounds, returned
-a substantive comparison of Turin and Milano-Bicocca,
-and passed output verification with zero flagged issues.
-
-The catalog includes provenance and academic-cycle
-warnings for unverified admissions information.
-
-The final GitHub push and submission must be
-recorded separately when completed.
+The previous preparation document was written on 20 December 2026, before Week 17.
+It recorded the enriched-catalog live run of 8 rounds with partial status and passed
+verification. That historical preparation alone does not establish Week 17 activity.
+Active weeks and grading remain subject to instructor verification.

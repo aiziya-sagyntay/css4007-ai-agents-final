@@ -4,11 +4,11 @@
 
 **GitHub:** https://github.com/aiziya-sagyntay/css4007-ai-agents-final
 
-**Last confirmed published commit:** `2c6ddde` (Week 16).
+**Reviewed baseline commit:** `cdd1c9bcd156b98904db0955b17967a4c4db18c4`.
 
-**Final submission commit:** To be recorded after
-the final Week 17 push. The exact hash will be
-provided with the GitHub repository URL.
+**Final submission commit:** provide the exact SHA printed after the final corrective
+commit/push. The baseline SHA does not include these follow-up fixes. The submission
+SHA is supplied separately because another documentation commit changes HEAD again.
 
 
 ## Demonstrated Level and Functionality
@@ -121,3 +121,18 @@ The paper introduces RetryRealistic and a verification-first Monitor. Its contro
 ## AI Assistance Disclosure
 
 ChatGPT was used to help understand requirements, draft and revise Python code, design and review tests, explain technical concepts, debug execution, and prepare documentation and presentation materials. The student ran the project and tests in Google Colab, reviewed outputs, and remains responsible for understanding and explaining all submitted code. No API keys, admissions facts, or research results were created by ChatGPT as substitute for program execution or source verification.
+
+## Final review regression checks
+
+Executed on 2026-12-21 against the corrected local project:
+- 132 Python tests passed, including eight comparison/demo regressions.
+- 10 instructor Node.js tests passed.
+- Repository validation passed.
+- Three offline scenarios passed: completed workflow, missing data with plan revision,
+  and a fabricated answer withheld by verification.
+
+The comparison verifier now handles column-oriented tool results and the comparison
+includes source text for document dates. Offline scenarios match the enriched catalog.
+The earlier 80/124-test counts describe earlier revisions, not the current suite.
+No new live OpenAI request or official-university-source check was made in this review.
+The earlier live run is recorded separately in evidence/live-catalog-test-2026-12-20.md.
