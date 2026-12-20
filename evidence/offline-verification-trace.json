@@ -1,0 +1,85 @@
+{
+  "status": "partial",
+  "stop_reason": "Some information was unavailable",
+  "rounds": 2,
+  "tool_call_count": 1,
+  "error_count": 1,
+  "plan": [
+    {
+      "step": 1,
+      "status": "completed"
+    },
+    {
+      "step": 2,
+      "status": "completed"
+    },
+    {
+      "step": 3,
+      "status": "failed"
+    }
+  ],
+  "verification": {
+    "passed": false,
+    "issues": [
+      "unsupported_program_count",
+      "unsupported_scholarship_guarantee"
+    ]
+  },
+  "events": [
+    {
+      "sequence": 1,
+      "event": "goal_received"
+    },
+    {
+      "sequence": 2,
+      "event": "plan_created",
+      "step_count": 2
+    },
+    {
+      "sequence": 3,
+      "event": "step_started",
+      "step_index": 0
+    },
+    {
+      "sequence": 4,
+      "event": "tool_call",
+      "tool": "search_programs",
+      "outcome": "ok",
+      "argument_fields": [
+        "country",
+        "field",
+        "language"
+      ]
+    },
+    {
+      "sequence": 5,
+      "event": "step_completed",
+      "step_index": 0
+    },
+    {
+      "sequence": 6,
+      "event": "step_started",
+      "step_index": 1
+    },
+    {
+      "sequence": 7,
+      "event": "step_completed",
+      "step_index": 1
+    },
+    {
+      "sequence": 8,
+      "event": "step_started",
+      "step_index": 2
+    },
+    {
+      "sequence": 9,
+      "event": "step_failed",
+      "step_index": 2
+    },
+    {
+      "sequence": 10,
+      "event": "agent_stopped",
+      "status": "partial"
+    }
+  ]
+}

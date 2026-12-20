@@ -41,7 +41,13 @@ def verify_answer(answer, tool_outputs):
             text
         )
 
-        if web_claim and not negated_web:
+        future_check = re.search(
+            r"\b(?:must|should|needs? to|has to|ought to)\s+"
+            r"(?:still\s+)?be\s+"
+            r"(?:verified|checked|confirmed|visited|reviewed)\b",
+            text
+        )
+        if web_claim and not (negated_web or future_check):
             issues.append("unverified_web_check")
 
         # Never claim guaranteed scholarships without verification.
@@ -58,7 +64,27 @@ def verify_answer(answer, tool_outputs):
             text
         )
 
-        if guarantee and not negated_guarantee:
+        # A promise that all candidates receive full funding is a
+        # financial guarantee even without the word 'scholarship'.
+        full_funding = re.search(
+            r"\b(?:fully funded|full funding|automatically funded)\b",
+            text
+        )
+        funding_negated = re.search(
+            r"\b(?:not|never|no|cannot|isn't|aren't)\b.{0,28}"
+            r"\b(?:fully funded|full funding|automatically funded)\b",
+            text
+        )
+        universal_funding = bool(re.search(
+            r"\b(?:every|all|each)\b.{0,90}"
+            r"\b(?:fully funded|full funding|automatically funded)\b"
+            r"|\b(?:fully funded|full funding|automatically funded)\b"
+            r".{0,90}\b(?:every|all|each)\b",
+            text
+        ))
+        if (guarantee and not negated_guarantee) or (
+            full_funding and universal_funding and not funding_negated
+        ):
             issues.append("unsupported_scholarship_guarantee")
 
     # Collect tuition values actually present in tool results.
@@ -73,7 +99,9 @@ def verify_answer(answer, tool_outputs):
             except (ValueError, TypeError):
                 continue
 
-    # Check numerical tuition claims.
+    # Check numerical tuition claims only when the surrounding sentence
+    # identifies the amount as tuition. A living allowance or scholarship
+    # amount must not be misclassified as a tuition fee.
     fee_pattern = (
         r"€\s*([\d,]+(?:\.\d+)?)\b"
         r"|\bEUR\s*([\d,]+(?:\.\d+)?)\b"
@@ -81,11 +109,28 @@ def verify_answer(answer, tool_outputs):
     )
 
     for match in re.finditer(fee_pattern, answer, re.I):
-        value = float(
-            next(g for g in match.groups() if g)
-            .replace(",", "")
+        # Inspect the sentence or table cell containing this euro amount.
+        # Avoid unrelated amounts (rent, stipends, travel, application fees).
+        left = max(
+            answer.rfind(".", 0, match.start()),
+            answer.rfind("\n", 0, match.start()),
+            answer.rfind("|", 0, match.start()),
         )
+        right_candidates = [
+            pos for pos in (
+                answer.find(".", match.end()),
+                answer.find("\n", match.end()),
+                answer.find("|", match.end()),
+            ) if pos >= 0
+        ]
+        right = min(right_candidates) if right_candidates else len(answer)
+        context = answer[left + 1:right].lower()
+        if not re.search(r"\b(?:tuition|tuition fees?|study fees?)\b", context):
+            continue
 
+        value = float(
+            next(g for g in match.groups() if g).replace(",", "")
+        )
         if value not in known_fees:
             issues.append("unsupported_tuition_amount")
             break
@@ -118,34 +163,41 @@ def verify_answer(answer, tool_outputs):
                 issues.append("unsupported_application_deadline")
                 break
 
-    # Check numerical claims about search result counts.
+    # Compare explicit search-result counts with the actual tool result.
+    # Small number words and multiples of ten cover common LLM phrasing
+    # such as "five programs" and "fifty programs".
     known_counts = set()
-
     for output in outputs:
         if isinstance(output, dict) and output.get("status") == "ok":
             data = output.get("data")
-            if isinstance(data, dict):
-                count = data.get("count")
-                if isinstance(count, int):
-                    known_counts.add(count)
+            if isinstance(data, dict) and isinstance(data.get("count"), int):
+                known_counts.add(data["count"])
 
+    words = {
+        "zero": 0, "one": 1, "two": 2, "three": 3,
+        "four": 4, "five": 5, "six": 6, "seven": 7,
+        "eight": 8, "nine": 9, "ten": 10, "eleven": 11,
+        "twelve": 12, "thirteen": 13, "fourteen": 14,
+        "fifteen": 15, "sixteen": 16, "seventeen": 17,
+        "eighteen": 18, "nineteen": 19, "twenty": 20,
+        "thirty": 30, "forty": 40, "fifty": 50,
+        "sixty": 60, "seventy": 70, "eighty": 80,
+        "ninety": 90, "hundred": 100,
+    }
+    num_token = r"(?:\d+|" + "|".join(words) + r")"
+    # Match positive claims about the number of programs discovered.
     count_pattern = (
         r"\b(?:found|identified|returned|catalog lists?|"
-        r"catalog contains?)\s+(\d+)\s+"
-        r"(?:\w+[-\s]+){0,4}programs?\b"
+        r"catalog contains?|catalog returned|search returned|we found)"
+        r"\s+(?:approximately\s+|about\s+)?"
+        r"(" + num_token + r")\s+(?:\w+[-\s]+){0,4}programs?\b"
     )
-
     for match in re.finditer(count_pattern, answer, re.I):
-        if (
-            known_counts
-            and int(match.group(1)) not in known_counts
-        ):
+        token = match.group(1).lower()
+        actual = int(token) if token.isdigit() else words[token]
+        if actual not in known_counts:
             issues.append("unsupported_program_count")
             break
 
     issues = sorted(set(issues))
-
-    return {
-        "passed": not issues,
-        "issues": issues
-    }
+    return {"passed": not issues, "issues": issues}

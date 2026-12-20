@@ -7,7 +7,7 @@ research master's degrees and scholarship opportunities.
 
 Difficulty level: A (Advanced)
 
-## Week 11 Functionality
+## Week 11 Functionality (historical milestone)
 
 The current prototype can:
 - Accept a user question through the command line.
@@ -348,3 +348,39 @@ The university catalog still contains unverified and
 missing admission information.
 
 The autonomous planner remains rule-based.
+
+
+## Week 16 - Evaluation and Final Preparation
+
+Week 16 adds targeted fixes based on additional adversarial evaluation:
+
+- Reject unsupported result counts in words as well as digits (for example, **fifty** programs when the search returns five).
+- Detect unsupported universal promises of full funding.
+- Check tuition amounts only when the claim is actually about tuition, not living allowances or application fees.
+- Distinguish a request to verify an official source from a false claim that the source was already checked.
+- Run Python regression tests in GitHub Actions in addition to the instructor Node.js tests.
+
+### Final evaluation and evidence
+
+- **80 automated Python tests** passed in the local offline evaluation with mocked LLM replies (12 new Week 16 regression cases).
+- **10 instructor Node.js tests** passed.
+- Two reproducible offline scenarios are provided in `evidence/` and produced by `python scripts/generate_demo_evidence.py`.
+- Full results, failures, and limitations: `reports/evaluation-results.md`.
+- Defense script and challenge examples: `docs/defense-guide.md`.
+- A-level research paper slides and speaker notes: `presentation/`.
+
+**Important:** tests using mocked LLM responses are not proof of live OpenAI success. The user previously completed a live Week 15 workflow in Colab. Repeat a live run after applying these latest modifications if API access is available.
+
+### Final checks
+
+```bash
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -p 'test_*.py' -q
+npm test
+npm run report -- 16
+npm run report -- 17
+npm run validate
+python scripts/generate_demo_evidence.py
+```
+
+**Final project deadline:** 22 December 2026, 23:59 (UTC+05:00). Submit the GitHub fork URL and the actual final commit hash. The Week 17 report is a draft prepared in advance and must be updated to describe genuine Week 17 activity, not retroactively claimed as completed.
